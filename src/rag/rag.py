@@ -3,7 +3,11 @@ import os
 
 from openai import OpenAI
 
-from search import DEFAULT_QUESTION, search_documents
+from rag.search import DEFAULT_QUESTION, search_documents
+
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 MODEL_NAME = "gpt-5.6"
@@ -60,11 +64,8 @@ QUESTION :
 CONTEXTE RÉCUPÉRÉ :
 {context}
 
-Réponds à la question en distinguant :
-- la cause du retard ;
-- les équipes directement touchées ;
-- la nouvelle date de lancement ;
-- les informations manquantes dans le contexte.
+Réponds uniquement à ce que la question demande, avec un titre par point demandé.
+Termine par les informations manquantes dans le contexte.
 """.strip()
 
     client = OpenAI()
@@ -73,7 +74,7 @@ Réponds à la question en distinguant :
         model=MODEL_NAME,
         instructions=RAG_INSTRUCTIONS,
         input=user_input,
-        max_output_tokens=600,
+        max_output_tokens=2000,
         store=False,
     )
 

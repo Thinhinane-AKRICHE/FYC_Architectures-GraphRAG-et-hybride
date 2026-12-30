@@ -4,10 +4,10 @@ from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from load_documents import load_pdfs
+from commun.load_documents import load_pdfs
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CHROMA_DIRECTORY = PROJECT_ROOT / "data" / "chroma_db"
 
 COLLECTION_NAME = "projet_alpha"
@@ -19,7 +19,7 @@ EMBEDDING_MODEL_NAME = (
 
 def split_documents(documents):
     text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=600,
+        chunk_size=450,
         chunk_overlap=100,
         separators=["\n\n", "\n", ". ", " ", ""],
         add_start_index=True,
@@ -53,6 +53,8 @@ def build_index():
         embedding_function=embeddings,
         persist_directory=str(CHROMA_DIRECTORY),
     )
+
+    vector_store.reset_collection()  # Supprime l'ancienne collection si elle existe
 
     chunk_ids = [
         f"chunk-{index:04d}"

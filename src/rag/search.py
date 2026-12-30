@@ -2,7 +2,7 @@ import argparse
 
 from langchain_chroma import Chroma
 
-from build_index import (
+from rag.build_index import (
     CHROMA_DIRECTORY,
     COLLECTION_NAME,
     create_embeddings,
@@ -20,7 +20,7 @@ def load_vector_store():
     if not CHROMA_DIRECTORY.exists():
         raise FileNotFoundError(
             "L'index Chroma n'existe pas. "
-            "Lancez d'abord : python src/build_index.py"
+            "Lancez d'abord : python -m rag.build_index (depuis src)"
         )
 
     return Chroma(
